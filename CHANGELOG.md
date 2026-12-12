@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 2026-12-12
+
+- Nowe logo: limonkowe Q ze strzałką pobierania. W Decky to także ikona w pasku wtyczek.
+- Usunięto skrypt wydania `wydaj.sh` (paczki są w zakładce Releases).
+
 ## 1.1.0 – 2026-12-12
 
 - Nowa nazwa: **QueueAll** (repo `PiotrKajor/queue-all`, folder wtyczki `queue-all`, paczki `queue-all-*.zip`). Napis na przycisku bez zmian.

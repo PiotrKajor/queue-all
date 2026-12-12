@@ -32,8 +32,9 @@ function Panel() {
   ] });
 }
 
-const Ikona = () => jsx("svg", { viewBox: "0 0 24 24", width: "1em", height: "1em", fill: "currentColor",
-  children: jsx("path", { d: "M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z" }) });
+// Logo QueueAll w jednym kolorze: Q ze strzałką pobierania w środku.
+const Ikona = () => jsx("svg", { viewBox: "0 0 24 24", width: "1em", height: "1em", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round",
+  children: [jsx("circle", { cx: 11, cy: 11, r: 8 }), jsx("path", { d: "M16.5 16.5L21 21M11 6.5v6m-2.5-2.5 2.5 2.5 2.5-2.5M8.5 14.5h5" })] });
 
 export default function () {
   return {
