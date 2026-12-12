@@ -1,0 +1,11 @@
+{
+  "name": "QueueAll",
+  "author": "PiotrKajor",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["utility", "updates", "downloads"],
+    "description": "One button in the Quick Access Menu that queues every pending game update.",
+    "image": "https://raw.githubusercontent.com/PiotrKajor/queue-all/main/docs/deck-przed.png"
+  }
+}

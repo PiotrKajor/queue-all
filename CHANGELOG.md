@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.1.0 – 2026-12-12
+
+- Nowa nazwa: **QueueAll** (repo `PiotrKajor/queue-all`, folder wtyczki `queue-all`, paczki `queue-all-*.zip`). Napis na przycisku bez zmian.
+- Decky: gdy wszystko już czeka w kolejce, przycisk pokazuje „Wszystko w kolejce”.
+
+## 1.0.0 – 2026-12-12
+
+- Wtyczka **Decky Loader** (tryb gry na Steam Decku): panel w menu szybkiego dostępu z przyciskiem „Aktualizuj wszystkie (N)”, licznikiem kolejki i listą gier czekających na aktualizację.
+- Wtyczka **Millennium** (klient Steam na PC): przycisk „Aktualizuj wszystkie (N)” w nagłówku sekcji „Następne” na stronie Pobieranie.
+- Obie bez bundlera i bez backendu – jeden plik JS.

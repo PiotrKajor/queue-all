@@ -1,0 +1,10 @@
+{
+  "name": "queue-all",
+  "version": "1.1.0",
+  "description": "Queue every pending Steam game update with one button (Decky Loader).",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@decky/api": "^1.1.2"
+  }
+}
