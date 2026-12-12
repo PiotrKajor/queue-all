@@ -117,12 +117,6 @@ Drugi argument jest wymagany – bez niego wywołanie nic nie robi.
 
 Wtyczki nie wymagają `npm install` ani budowania. `@decky/api` w `decky/package.json` jest tylko po to, żeby Decky ładował plik jako nowoczesny moduł ES.
 
-## Wydanie
-
-```bash
-./wydaj.sh      # robi release/queue-all-{decky,millennium}.zip
-```
-
 ## Ograniczenia
 
 - Działa tylko dla tego komputera – nie kolejkuje pobrań na innych urządzeniach z Twojego konta.
