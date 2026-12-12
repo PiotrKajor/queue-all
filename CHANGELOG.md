@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 – 2026-12-12
+
+- Napisy w języku Steama: polski albo angielski (dla innych języków).
+- Powiadomienie o nowej wersji: raz po starcie Steama wtyczka sprawdza najnowsze wydanie na GitHubie i pokazuje link do niego.
+- Millennium: przycisk znajduje sekcję „Następne” także w innych językach niż polski i angielski.
+
 ## 1.1.1 – 2026-12-12
 
 - Nowe logo: limonkowe Q ze strzałką pobierania. W Decky to także ikona w pasku wtyczek.

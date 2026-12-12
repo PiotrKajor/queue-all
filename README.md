@@ -67,8 +67,10 @@ Steam domyślnie aktualizuje gry dopiero, gdy je uruchamiasz albo w swoim harmon
 | Gdzie jest przycisk | Menu szybkiego dostępu (`…`) → zakładka wtyczek → **QueueAll** | Biblioteka → **Pobieranie** → nagłówek sekcji **Następne** |
 | Co pokazuje | Przycisk z liczbą aktualizacji, ile gier jest w kolejce, listę gier | Przycisk z liczbą aktualizacji (znika, gdy nie ma nic do zrobienia) |
 | Co robi po kliknięciu | Dodaje każdą czekającą aktualizację do kolejki pobierania | to samo |
+| Język | Polski, gdy Steam jest po polsku; w każdym innym języku angielski | to samo |
+| Nowa wersja wtyczki | Przycisk „Pobierz nową wersję” na górze panelu | Zielony link obok przycisku |
 
-Nie pobiera niczego spoza Steama, nie zmienia ustawień i nie ma backendu – to jeden plik JavaScript, który woła wbudowane w klienta `SteamClient.Downloads.QueueAppUpdate`.
+Nie pobiera niczego spoza Steama, nie zmienia ustawień i nie ma backendu – to jeden plik JavaScript, który woła wbudowane w klienta `SteamClient.Downloads.QueueAppUpdate`. Jedyne połączenie z siecią to sprawdzenie najnowszego wydania przez API GitHuba, raz po uruchomieniu Steama. Wtyczka sama się nie podmienia: link prowadzi do strony wydania, a paczkę instaluje się tak jak za pierwszym razem.
 
 ## Instalacja
 
@@ -130,6 +132,7 @@ Wtyczki nie wymagają `npm install` ani budowania. `@decky/api` w `decky/package
 **QueueAll** adds one button that queues every pending Steam game update.
 
 - **Steam Deck (Decky Loader):** a Quick Access Menu panel with an *Update all (N)* button, the download-queue count and the list of games waiting for an update. Install the `-decky.zip` from Releases via Decky → Settings → Developer → *Install plugin from ZIP*.
+- Texts follow the Steam client language (Polish or English); the plugins check GitHub once per Steam start and show a link when a newer release exists.
 - **PC (Millennium):** an *Update all (N)* button in the **Up Next** header of the Downloads page. Unzip the `-millennium.zip` into Millennium's `plugins` folder and enable it.
 
 No backend, no build step: one JavaScript file calling `SteamClient.Downloads.QueueAppUpdate(appid, "0")` for every download item with `queue_index < 0`. MIT licensed.

@@ -3,6 +3,6 @@
   "name": "queue-all",
   "common_name": "QueueAll",
   "description": "Guzik na stronie Pobieranie, który dodaje do kolejki wszystkie niezaplanowane aktualizacje.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "useBackend": false
 }
