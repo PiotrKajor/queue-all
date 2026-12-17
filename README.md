@@ -51,7 +51,7 @@ Steam domyślnie aktualizuje gry dopiero, gdy je uruchamiasz albo w swoim harmon
 
 <table>
 <tr>
-<td width="50%"><img src="docs/pc-przed.png" alt="Pobieranie: 2 zaplanowane aktualizacje i przycisk"></td>
+<td width="50%"><img src="docs/pc-przed.png" alt="Pobieranie: 9 zaplanowanych aktualizacji i przycisk"></td>
 <td width="50%"><img src="docs/pc-po.png" alt="Po kliknięciu: aktualizacje pobierają się, przycisk zniknął"></td>
 </tr>
 <tr>
