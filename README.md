@@ -47,7 +47,7 @@ Steam domyślnie aktualizuje gry dopiero, gdy je uruchamiasz albo w swoim harmon
 
 ### PC (Millennium)
 
-<p align="center"><img src="docs/pc-przycisk.png" width="640" alt="Przycisk Aktualizuj wszystkie (2) obok nagłówka Następne"></p>
+<p align="center"><img src="docs/pc-przycisk.png" width="640" alt="Przycisk Aktualizuj wszystkie (1) obok nagłówka Zaplanowane"></p>
 
 <table>
 <tr>
@@ -64,7 +64,7 @@ Steam domyślnie aktualizuje gry dopiero, gdy je uruchamiasz albo w swoim harmon
 
 | | Steam Deck – Decky | PC – Millennium |
 |---|---|---|
-| Gdzie jest przycisk | Menu szybkiego dostępu (`…`) → zakładka wtyczek → **QueueAll** | Biblioteka → **Pobieranie** → nagłówek sekcji **Następne** |
+| Gdzie jest przycisk | Menu szybkiego dostępu (`…`) → zakładka wtyczek → **QueueAll** | Biblioteka → **Pobieranie** → nagłówek sekcji **Niezaplanowane** albo **Zaplanowane** |
 | Co pokazuje | Przycisk z liczbą aktualizacji, ile gier jest w kolejce, listę gier | Przycisk z liczbą aktualizacji (znika, gdy nie ma nic do zrobienia) |
 | Co robi po kliknięciu | Dodaje każdą czekającą aktualizację do kolejki pobierania | to samo |
 | Język | Polski, gdy Steam jest po polsku; w każdym innym języku angielski | to samo |

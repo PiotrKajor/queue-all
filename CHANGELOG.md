@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 – 2026-12-24
+
+- Millennium: przycisk znów jest widoczny. Steam z grudnia 2026 zmienił nazwy klas CSS i ukrył nagłówek sekcji „Następne”, w którym siedział przycisk. Teraz jest przy „Niezaplanowane” (albo „Zaplanowane”, gdy ta pierwsza jest pusta), a sekcję znajduje po jej numerze, nie po klasie ani tytule.
+- Decky: bez zmian w działaniu, tylko numer wersji.
+
 ## 1.2.0 – 2026-12-12
 
 - Napisy w języku Steama: polski albo angielski (dla innych języków).

@@ -3,7 +3,7 @@ const MILLENNIUM_IS_CLIENT_MODULE = true, pluginName = "queue-all";
 (window.PLUGIN_LIST ||= {})[pluginName] ||= {};
 window.MILLENNIUM_SIDEBAR_NAVIGATION_PANELS ||= {};
 
-const WERSJA = "1.2.0", REPO = "PiotrKajor/queue-all";
+const WERSJA = "1.2.1", REPO = "PiotrKajor/queue-all";
 // Język interfejsu Steama ("polish", "english"…); inne niż polski → angielski.
 const jezyk = () => String(window.LocalizationManager?.m_rgLocalesToUse?.[0] || navigator.language || "").toLowerCase();
 const T = {
@@ -29,30 +29,35 @@ function PluginEntryPointMain() {
   // shortcut: tylko lokalny klient ("0"), bez zdalnych pobrań na innym PC
   const czekajace = () => (downloadsStore.m_DownloadItems.get("0") || []).filter(i => i.queue_index < 0 && !i.completed);
 
+  // Sekcje strony Pobieranie: 3 = niezaplanowane, 2 = zaplanowane. Numer i etykieta listy nie zależą
+  // od języka ani od klas CSS, które Steam losuje przy aktualizacji. Pusta sekcja jest ukryta.
+  const naglowek = doc => {
+    for (const nr of [3, 2]) {
+      const lista = doc.querySelector(`[data-rfd-droppable-id="${nr}"][aria-labelledby]`);
+      if (lista?.getClientRects().length) return doc.getElementById(lista.getAttribute("aria-labelledby"))?.parentElement;
+    }
+  };
+
   function wstaw(doc) {
-    // Sekcja „Następne”: po nazwie (pl/en), w innych językach pierwszy nagłówek strony Pobieranie.
-    const naglowki = [...doc.querySelectorAll(".TitleAndCount")];
-    const h = naglowki.find(x => /^(Następne|Up Next)/i.test(x.textContent)) || naglowki[0];
-    if (h) {
-      let b = h.querySelector(".aw-guzik-kolejka");
-      if (!b) {
-        b = doc.createElement("button");
-        b.className = "aw-guzik-kolejka";
-        b.style.cssText = "margin-left:12px;padding:2px 10px;background:#3d4450;color:#dcdedf;border:none;border-radius:2px;cursor:pointer;font-size:12px;text-transform:none;letter-spacing:normal";
-        b.onclick = e => { e.stopPropagation(); for (const i of czekajace()) SteamClient.Downloads.QueueAppUpdate(i.appid, "0"); };
-        h.appendChild(b);
-      }
-      const n = czekajace().length, tekst = t().wszystkie(n), widok = n ? "" : "none";
-      if (b.textContent !== tekst) b.textContent = tekst;      // bez zmian = bez pętli MutationObservera
-      if (b.style.display !== widok) b.style.display = widok;
-      if (nowa && !h.querySelector(".aw-nowa")) {
-        const a = doc.createElement("a");
-        a.className = "aw-nowa";
-        a.textContent = t().nowa(nowa.v);
-        a.style.cssText = "margin-left:10px;color:#c6ff3d;font-size:12px;cursor:pointer;text-transform:none;letter-spacing:normal";
-        a.onclick = e => { e.stopPropagation(); otworz(nowa.url); };
-        h.appendChild(a);
-      }
+    const h = naglowek(doc), n = czekajace().length;
+    let b = doc.querySelector(".aw-guzik-kolejka");
+    if (!h || !n) { b?.remove(); return; }
+    if (!b) {
+      b = doc.createElement("button");
+      b.className = "aw-guzik-kolejka";
+      b.style.cssText = "margin-left:12px;padding:2px 10px;background:#3d4450;color:#dcdedf;border:none;border-radius:2px;cursor:pointer;font-size:12px;text-transform:none;letter-spacing:normal";
+      b.onclick = e => { e.stopPropagation(); for (const i of czekajace()) SteamClient.Downloads.QueueAppUpdate(i.appid, "0"); };
+    }
+    if (b.parentElement !== h) h.appendChild(b);             // bez zmian = bez pętli MutationObservera
+    const tekst = t().wszystkie(n);
+    if (b.textContent !== tekst) b.textContent = tekst;
+    if (nowa && !h.querySelector(".aw-nowa")) {
+      const a = doc.createElement("a");
+      a.className = "aw-nowa";
+      a.textContent = t().nowa(nowa.v);
+      a.style.cssText = "margin-left:10px;color:#c6ff3d;font-size:12px;cursor:pointer;text-transform:none;letter-spacing:normal";
+      a.onclick = e => { e.stopPropagation(); otworz(nowa.url); };
+      h.appendChild(a);
     }
   }
 

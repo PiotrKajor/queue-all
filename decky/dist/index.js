@@ -8,7 +8,7 @@ const { PanelSection, PanelSectionRow, ButtonItem, Field, staticClasses } = DFL;
 const pobrania = () => window.downloadsStore?.m_DownloadItems.get("0") || [];
 const czekajace = () => pobrania().filter(i => i.queue_index < 0 && !i.completed);
 const wKolejce = () => pobrania().filter(i => i.queue_index >= 0 && !i.completed).length;
-const WERSJA = "1.2.0", REPO = "PiotrKajor/queue-all";
+const WERSJA = "1.2.1", REPO = "PiotrKajor/queue-all";
 // Język interfejsu Steama ("polish", "english"…); inne niż polski → angielski.
 const jezyk = () => String(window.LocalizationManager?.m_rgLocalesToUse?.[0] || navigator.language || "").toLowerCase();
 const T = {
